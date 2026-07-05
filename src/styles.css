@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tipografía — Fraunces (serif editorial blanda) + Karla (humanista) */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Karla Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* Paleta «cal y launa» — derivada de la propia casa y del pueblo */
+  --color-background: oklch(0.9705 0.0092 88); /* cal: blanco encalado cálido */
+  --color-paper: oklch(0.9430 0.0150 86); /* papel de guía de viaje */
+  --color-wall: oklch(0.9950 0.0040 95); /* pared recién encalada */
+  --color-foreground: oklch(0.3050 0.0170 262); /* launa: pizarra gris de los terraos */
+  --color-ink-soft: oklch(0.4600 0.0170 262); /* tinta rebajada */
+  --color-primary: oklch(0.5350 0.1800 27); /* el rojo de los cabeceros de rosa */
+  --color-primary-deep: oklch(0.4450 0.1550 27);
+  --color-accent: oklch(0.5400 0.0710 226); /* añil de jarapa / toallas */
+  --color-ocre: oklch(0.7480 0.1080 73); /* ocre de las cortinas y la madera */
+  --color-line: oklch(0.3050 0.0170 262 / 0.16); /* filete editorial */
+
+  --shadow-postal: 0 1px 0 oklch(0.305 0.017 262 / 0.14),
+    0 14px 36px -18px oklch(0.305 0.017 262 / 0.38);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* grano de papel, muy sutil */
+    background-image: radial-gradient(
+      oklch(0.305 0.017 262 / 0.03) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 22px 22px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+  }
+}
+
+/* Etiqueta meta editorial: «Pág. 02 — La casa» */
+@utility meta-label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* Cinta continua de vocabulario alpujarreño */
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
