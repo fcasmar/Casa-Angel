@@ -14,11 +14,14 @@ export function PhotoFrame({
   ratio?: string;
   className?: string;
 }) {
+  const resolved = src.startsWith("/")
+    ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+    : src;
   return (
     <figure className={`border border-line bg-wall p-2.5 pb-3 shadow-postal ${className}`}>
       <div className="overflow-hidden" style={{ aspectRatio: ratio }}>
         <img
-          src={src}
+          src={resolved}
           alt={alt}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
