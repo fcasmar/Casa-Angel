@@ -2,6 +2,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  createHashHistory,
   Link,
   Outlet,
 } from "@tanstack/react-router";
@@ -61,6 +62,7 @@ const routeTree = rootRoute.addChildren(routes);
 
 export const router = createRouter({
   routeTree,
+  history: createHashHistory(),
   defaultPreload: "intent",
   scrollRestoration: true,
 });
